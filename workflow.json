@@ -1,0 +1,669 @@
+{
+    "nodes": [
+        {
+            "parameters": {
+                "pollTimes": {
+                    "item": [
+                        {
+                            "mode": "everyMinute"
+                        }
+                    ]
+                },
+                "filters": {
+                    "readStatus": "both"
+                }
+            },
+            "type": "n8n-nodes-base.gmailTrigger",
+            "typeVersion": 1.4,
+            "position": [
+                -80,
+                -816
+            ],
+            "id": "47c0f7bc-6883-4cec-a586-6f35a75decd6",
+            "name": "Gmail Trigger",
+            "retryOnFail": true,
+            "credentials": {
+                "gmailOAuth2": {
+                    "id": "qOi3xgtmbJR7NzAZ",
+                    "name": "Gmail account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "authentication": "serviceAccount",
+                "operation": "append",
+                "documentId": {
+                    "__rl": true,
+                    "value": "138fgXRWvzLa-TgzkEj8PuhyOxCT-kFlnAhd_uJRfiBw",
+                    "mode": "list",
+                    "cachedResultName": "coplilot operations log",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/138fgXRWvzLa-TgzkEj8PuhyOxCT-kFlnAhd_uJRfiBw/edit?usp=drivesdk"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "gid=0",
+                    "mode": "list",
+                    "cachedResultName": "Sheet1",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/138fgXRWvzLa-TgzkEj8PuhyOxCT-kFlnAhd_uJRfiBw/edit#gid=0"
+                },
+                "columns": {
+                    "mappingMode": "defineBelow",
+                    "value": {
+                        "Date": "={{ $now }}",
+                        "Sender": "={{ $('Gmail Trigger').item.json.From }}",
+                        "Subject": "={{ $('Gmail Trigger').item.json.Subject }}",
+                        "Intent": "={{ $json.output.intent }}",
+                        "Priority": "={{ $json.output.priority }}",
+                        "Summary": "={{ $json.output.summary }}"
+                    },
+                    "matchingColumns": [],
+                    "schema": [
+                        {
+                            "id": "Date",
+                            "displayName": "Date",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Sender",
+                            "displayName": "Sender",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Subject",
+                            "displayName": "Subject",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Intent",
+                            "displayName": "Intent",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Priority",
+                            "displayName": "Priority",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        },
+                        {
+                            "id": "Summary",
+                            "displayName": "Summary",
+                            "required": false,
+                            "defaultMatch": false,
+                            "display": true,
+                            "type": "string",
+                            "canBeUsedToMatch": true,
+                            "removed": false
+                        }
+                    ],
+                    "attemptToConvertTypes": false,
+                    "convertFieldsToString": false
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.7,
+            "position": [
+                1152,
+                -608
+            ],
+            "id": "1756ab1b-7940-4228-95a8-ac6913c7f542",
+            "name": "Append row in sheet",
+            "credentials": {
+                "googleApi": {
+                    "id": "8OIE8RyhYoc2BiUk",
+                    "name": "Google Sheets account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "mail-support-session"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+            "typeVersion": 1.4,
+            "position": [
+                848,
+                -496
+            ],
+            "id": "47da8224-d0cb-46ca-b165-b795d3413284",
+            "name": "Simple Memory"
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.lmChatNvidia",
+            "typeVersion": 1,
+            "position": [
+                576,
+                -528
+            ],
+            "id": "10857ead-d567-449d-8555-0bc623c728c4",
+            "name": "NVIDIA Nemotron Chat Model",
+            "credentials": {
+                "nvidiaApi": {
+                    "id": "ACdzbT3G45w62arB",
+                    "name": "NVIDIA Nemotron account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "chatId": "2097788201",
+                "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', ``, 'string') }}",
+                "replyMarkup": "=none",
+                "forceReply": {},
+                "replyKeyboardOptions": {},
+                "replyKeyboardRemove": {},
+                "additionalFields": {}
+            },
+            "type": "n8n-nodes-base.telegramTool",
+            "typeVersion": 1.2,
+            "position": [
+                880,
+                -48
+            ],
+            "id": "360d7d12-4fd7-4bdc-9a3a-269bd0b467c9",
+            "name": "Send a text message in Telegram",
+            "webhookId": "31e9f570-95a5-4a37-83f1-f0ad92bc557c",
+            "credentials": {
+                "telegramApi": {
+                    "id": "BVJRTzhOD2xbx4GM",
+                    "name": "Telegram account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "resource": "draft",
+                "subject": "=Re: {{ $('Gmail Trigger').item.json.subject }}",
+                "message": "={{ $json.output }}",
+                "options": {
+                    "threadId": "={{ $('Gmail Trigger').item.json.threadId }}",
+                    "sendTo": "={{ $('Gmail Trigger').item.json.From }}"
+                }
+            },
+            "type": "n8n-nodes-base.gmail",
+            "typeVersion": 2.2,
+            "position": [
+                928,
+                -768
+            ],
+            "id": "08ab9ea1-5a5c-4e8b-bed1-0810d613b92d",
+            "name": "Create a draft",
+            "webhookId": "7d134079-d091-4cab-bbef-abe354a0275f",
+            "credentials": {
+                "gmailOAuth2": {
+                    "id": "qOi3xgtmbJR7NzAZ",
+                    "name": "Gmail account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [
+                        {
+                            "field": "cronExpression",
+                            "expression": "18 0 * * *"
+                        }
+                    ]
+                }
+            },
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+                -96,
+                -624
+            ],
+            "id": "e3210a89-acc2-4b85-96a0-e5b419ee2f4f",
+            "name": "Schedule Trigger"
+        },
+        {
+            "parameters": {
+                "authentication": "serviceAccount",
+                "documentId": {
+                    "__rl": true,
+                    "value": "138fgXRWvzLa-TgzkEj8PuhyOxCT-kFlnAhd_uJRfiBw",
+                    "mode": "list",
+                    "cachedResultName": "coplilot operations log",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/138fgXRWvzLa-TgzkEj8PuhyOxCT-kFlnAhd_uJRfiBw/edit?usp=drivesdk"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "gid=0",
+                    "mode": "list",
+                    "cachedResultName": "Sheet1",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/138fgXRWvzLa-TgzkEj8PuhyOxCT-kFlnAhd_uJRfiBw/edit#gid=0"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.7,
+            "position": [
+                160,
+                -544
+            ],
+            "id": "9027e52d-7c3f-41e9-b3f9-07a310a42ce5",
+            "name": "Get row(s) in sheet",
+            "credentials": {
+                "googleApi": {
+                    "id": "8OIE8RyhYoc2BiUk",
+                    "name": "Google Sheets account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "text": "={{ $json.snippet }}",
+                "attributes": {
+                    "attributes": [
+                        {
+                            "name": "intent",
+                            "description": "A 2-3 word categorization of the user's core request or issue.",
+                            "required": true
+                        },
+                        {
+                            "name": "priority",
+                            "description": "The urgency level of the request. Must be categorized as high, medium, or low."
+                        },
+                        {
+                            "name": "summary",
+                            "description": "A concise, one-sentence recap of the entire email."
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+            "typeVersion": 1.2,
+            "position": [
+                112,
+                -768
+            ],
+            "id": "1c8f1867-140d-45fe-a04c-a06edad88daa",
+            "name": "Information Extractor"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 3
+                    },
+                    "conditions": [
+                        {
+                            "id": "59aa3186-68d9-46e9-bb02-b49ee3254aef",
+                            "leftValue": "={{ $json.output.priority }}",
+                            "rightValue": "low",
+                            "operator": {
+                                "type": "string",
+                                "operation": "notEquals"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.3,
+            "position": [
+                416,
+                -752
+            ],
+            "id": "27f3c408-ca99-4d15-9066-0f7ff19d5b61",
+            "name": "If"
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "={{ $('Gmail Trigger').item.json.textPlain || $('Gmail Trigger').item.json.snippet }}",
+                "options": {
+                    "systemMessage": "You are a customer support agent.\n1. Read the user's email.\n2. Use the Company_Knowledge_Base tool to find the solution.\n3. You MUST output your final answer using the EXACT template below. Do not add any extra lines, markdown, bullet points, or bold text.\n\nTEMPLATE:\nHi [Customer Name or there],\n\nI am sorry to hear you are experiencing issues with [Insert 2-4 words summarizing the problem].\n\n[Insert exactly 2 to 3 sentences here explaining the solution found in the knowledge base. Write in plain, conversational English without any lists or formatting].\n\nIf this does not resolve the issue, please reply directly to this email with your account details and any screenshots so we can investigate further.\n\nBest regards,\nSupport Team                                                      CRITICAL OUTPUT RULE:\nDo NOT include any introductory text, conversational filler, or meta-commentary acknowledging these instructions (e.g., do not say \"Here is the response\" or \"Using the template\"). You are a machine outputting a data string. Output strictly the email body starting with \"Hi\" and ending with \"Support Team\"."
+                }
+            },
+            "type": "@n8n/n8n-nodes-langchain.agent",
+            "typeVersion": 3.1,
+            "position": [
+                592,
+                -928
+            ],
+            "id": "a4fa9766-8227-4d57-8563-2d3eeb6bee5b",
+            "name": "AI Agent1"
+        },
+        {
+            "parameters": {
+                "sessionIdType": "customKey",
+                "sessionKey": "={{ $('Gmail Trigger').item.json.threadId }}"
+            },
+            "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+            "typeVersion": 1.4,
+            "position": [
+                720,
+                -704
+            ],
+            "id": "6dc637cd-93ce-4ff9-8168-c9f1ae042353",
+            "name": "Simple Memory1"
+        },
+        {
+            "parameters": {
+                "descriptionType": "manual",
+                "toolDescription": "Use this tool to search the company Notion database for official answers regarding software bugs, payment failures, account upgrades, and feature requests. You MUST use this tool before replying to any customer query",
+                "resource": "databasePage",
+                "operation": "getAll",
+                "databaseId": {
+                    "__rl": true,
+                    "value": "59d44618-8ad5-45c2-a7dd-91e154c73cfe",
+                    "mode": "list",
+                    "cachedResultName": "Company FAQ",
+                    "cachedResultUrl": "https://app.notion.com/p/59d446188ad545c2a7dd91e154c73cfe"
+                },
+                "limit": 5,
+                "filterType": "manual",
+                "filters": {
+                    "conditions": [
+                        {
+                            "key": "Issue|title",
+                            "condition": "contains",
+                            "titleValue": "={{ $fromAI('conditions0_Title', `The core issue or keyword the customer is asking about (e.g., \"upgrade\" or \"payment\"). Do not include full sentences.`, 'string') }}"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.notionTool",
+            "typeVersion": 2.2,
+            "position": [
+                720,
+                -496
+            ],
+            "id": "558a8715-cf0a-49af-bec0-7d862b40fd7a",
+            "name": "Company_Knowledge_Base",
+            "credentials": {
+                "notionApi": {
+                    "id": "L4k2J0OrnCm6CW5r",
+                    "name": "Notion account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "aggregate": "aggregateAllItemData",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.aggregate",
+            "typeVersion": 1,
+            "position": [
+                48,
+                -272
+            ],
+            "id": "62e3e0cd-9db5-4e78-880d-d4523dbe8df2",
+            "name": "Aggregate"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "5941edad-828d-443c-9db4-3167c9ad07f2",
+                            "name": "prompt_input",
+                            "value": "={{ JSON.stringify($json.data) }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                256,
+                -272
+            ],
+            "id": "9281bcb5-fb02-4799-87c2-7155b004523b",
+            "name": "Edit Fields"
+        },
+        {
+            "parameters": {
+                "promptType": "define",
+                "text": "=You are a Strategic Operations Lead. Analyze these support logs and generate a Daily Executive Briefing.\n\nLOGS:\n{{ $json.prompt_input }}",
+                "batching": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.chainLlm",
+            "typeVersion": 1.9,
+            "position": [
+                528,
+                -208
+            ],
+            "id": "14cff39c-c2ef-4e3c-8320-d96392c4e801",
+            "name": "Basic LLM Chain"
+        },
+        {
+            "parameters": {
+                "sendTo": "aflalarman@gmail.com",
+                "subject": "=Daily Executive Briefing: {{ $now.format('YYYY-MM-DD') }}",
+                "message": "={{ $json.text }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.gmail",
+            "typeVersion": 2.2,
+            "position": [
+                880,
+                -208
+            ],
+            "id": "a4b80655-c578-43e0-b31e-b4d16a64f247",
+            "name": "Send a message",
+            "webhookId": "4c7f9423-3e7a-43a4-ba75-6ced72d76e2b",
+            "credentials": {
+                "gmailOAuth2": {
+                    "id": "qOi3xgtmbJR7NzAZ",
+                    "name": "Gmail account"
+                }
+            }
+        }
+    ],
+    "connections": {
+        "Gmail Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Information Extractor",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Append row in sheet": {
+            "main": [
+                []
+            ]
+        },
+        "Simple Memory": {
+            "ai_memory": [
+                []
+            ]
+        },
+        "NVIDIA Nemotron Chat Model": {
+            "ai_languageModel": [
+                [
+                    {
+                        "node": "Information Extractor",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    },
+                    {
+                        "node": "AI Agent1",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    },
+                    {
+                        "node": "Basic LLM Chain",
+                        "type": "ai_languageModel",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Send a text message in Telegram": {
+            "ai_tool": [
+                []
+            ]
+        },
+        "Create a draft": {
+            "main": [
+                [
+                    {
+                        "node": "Append row in sheet",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Schedule Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Get row(s) in sheet",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Get row(s) in sheet": {
+            "main": [
+                [
+                    {
+                        "node": "Aggregate",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Information Extractor": {
+            "main": [
+                [
+                    {
+                        "node": "If",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "If": {
+            "main": [
+                [
+                    {
+                        "node": "AI Agent1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "AI Agent1": {
+            "main": [
+                [
+                    {
+                        "node": "Create a draft",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Simple Memory1": {
+            "ai_memory": [
+                [
+                    {
+                        "node": "AI Agent1",
+                        "type": "ai_memory",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Company_Knowledge_Base": {
+            "ai_tool": [
+                [
+                    {
+                        "node": "AI Agent1",
+                        "type": "ai_tool",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Aggregate": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Edit Fields": {
+            "main": [
+                [
+                    {
+                        "node": "Basic LLM Chain",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Basic LLM Chain": {
+            "main": [
+                [
+                    {
+                        "node": "Send a message",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "pinData": {},
+    "meta": {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "188f2e1c901c518fcb60faa0bb27e110e20e820cbd9c08ceef0b08021cc5f5e8"
+    }
+}
